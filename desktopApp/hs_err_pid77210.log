@@ -1,0 +1,429 @@
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  SIGSEGV (0xb) at pc=0x00007ff189824970, pid=77210, tid=77255
+#
+# JRE version: OpenJDK Runtime Environment Corretto-21.0.11.10.1 (21.0.11+10) (build 21.0.11+10-LTS)
+# Java VM: OpenJDK 64-Bit Server VM Corretto-21.0.11.10.1 (21.0.11+10-LTS, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, linux-amd64)
+# Problematic frame:
+# C  [libskiko-linux-x64.so+0xa24970]  _hb_face_for_data_reference_table(hb_face_t*, unsigned int, void*)+0x30
+#
+# Core dump will be written. Default location: Core dumps may be processed with "/usr/lib/systemd/systemd-coredump %P %u %g %s %t %c %h %d %F" (or dumping to /home/duo/data_disk/Project/Kt/Computronium Athenaeum/desktopApp/core.77210)
+#
+# If you would like to submit a bug report, please visit:
+#   https://github.com/corretto/corretto-21/issues/
+# The crash happened outside the Java Virtual Machine in native code.
+# See problematic frame for where to report the bug.
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -Dcompose.application.configure.swing.globals=true -Dcompose.application.resources.dir=/home/duo/data_disk/Project/Kt/Computronium Athenaeum/desktopApp/build/compose/tmp/prepareAppResources -Dfile.encoding=UTF-8 -Duser.country=CN -Duser.language=zh -Duser.variant cloud.duo.computronium_athenaeum.MainKt
+
+Host: 13th Gen Intel(R) Core(TM) i7-13620H, 16 cores, 15G, Arch Linux
+Time: Sun Jun  7 11:50:38 2026 CST elapsed time: 89.803934 seconds (0d 0h 1m 29s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00007ff208662150):  JavaThread "AWT-EventQueue-0" [_thread_in_native, id=77255, stack(0x00007ff147afc000,0x00007ff147bfc000) (1024K)]
+
+Stack: [0x00007ff147afc000,0x00007ff147bfc000],  sp=0x00007ff147bf67d8,  free space=1001k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+C  [libskiko-linux-x64.so+0xa24970]  _hb_face_for_data_reference_table(hb_face_t*, unsigned int, void*)+0x30
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+J 5446  org.jetbrains.skia.paragraph.ParagraphKt._nLayout(JF)V (0 bytes) @ 0x00007ff1f86c43f9 [0x00007ff1f86c43a0+0x0000000000000059]
+J 4872 c1 androidx.compose.ui.text.platform.ParagraphLayouter.layoutParagraph(F)Lorg/jetbrains/skia/paragraph/Paragraph; (97 bytes) @ 0x00007ff1f10938fc [0x00007ff1f10932c0+0x000000000000063c]
+j  androidx.compose.ui.text.platform.SkiaParagraphIntrinsics.<init>(Ljava/lang/String;Landroidx/compose/ui/text/TextStyle;Ljava/util/List;Ljava/util/List;Landroidx/compose/ui/unit/Density;Landroidx/compose/ui/text/font/FontFamily$Resolver;)V+84
+j  androidx.compose.ui.text.platform.SkiaParagraphIntrinsics_skikoKt.ActualParagraphIntrinsics(Ljava/lang/String;Landroidx/compose/ui/text/TextStyle;Ljava/util/List;Ljava/util/List;Landroidx/compose/ui/unit/Density;Landroidx/compose/ui/text/font/FontFamily$Resolver;)Landroidx/compose/ui/text/ParagraphIntrinsics;+12
+j  androidx.compose.ui.text.ParagraphIntrinsicsKt.ParagraphIntrinsics(Ljava/lang/String;Landroidx/compose/ui/text/TextStyle;Ljava/util/List;Landroidx/compose/ui/unit/Density;Landroidx/compose/ui/text/font/FontFamily$Resolver;Ljava/util/List;)Landroidx/compose/ui/text/ParagraphIntrinsics;+8
+j  androidx.compose.ui.text.MultiParagraphIntrinsics.<init>(Landroidx/compose/ui/text/AnnotatedString;Landroidx/compose/ui/text/TextStyle;Ljava/util/List;Landroidx/compose/ui/unit/Density;Landroidx/compose/ui/text/font/FontFamily$Resolver;)V+270
+j  androidx.compose.foundation.text.modifiers.MultiParagraphLayoutCache.setLayoutDirection(Landroidx/compose/ui/unit/LayoutDirection;)Landroidx/compose/ui/text/MultiParagraphIntrinsics;+89
+j  androidx.compose.foundation.text.modifiers.MultiParagraphLayoutCache.layoutText-K40F9xA(JLandroidx/compose/ui/unit/LayoutDirection;)Landroidx/compose/ui/text/MultiParagraph;+2
+j  androidx.compose.foundation.text.modifiers.MultiParagraphLayoutCache.layoutWithConstraints-K40F9xA(JLandroidx/compose/ui/unit/LayoutDirection;)Z+281
+j  androidx.compose.foundation.text.modifiers.TextAnnotatedStringNode.measure-3p2s80s(Landroidx/compose/ui/layout/MeasureScope;Landroidx/compose/ui/layout/Measurable;J)Landroidx/compose/ui/layout/MeasureResult;+30
+J 4631 c1 androidx.compose.ui.node.LayoutModifierNodeCoordinator.measure-BRTryo0(J)Landroidx/compose/ui/layout/Placeable; (353 bytes) @ 0x00007ff1f102a6dc [0x00007ff1f1028220+0x00000000000024bc]
+J 5419 c1 androidx.compose.ui.node.MeasurePassDelegate$$Lambda+0x00007ff19018c9e8.invoke()Ljava/lang/Object; (8 bytes) @ 0x00007ff1f1151d7c [0x00007ff1f1151b60+0x000000000000021c]
+J 3693 c1 androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;)V (890 bytes) @ 0x00007ff1f0eb6eb4 [0x00007ff1f0eb4d20+0x0000000000002194]
+J 5395 c1 androidx.compose.ui.node.MeasurePassDelegate.remeasure-BRTryo0(J)Z (465 bytes) @ 0x00007ff1f1146c74 [0x00007ff1f1145d80+0x0000000000000ef4]
+J 5467 c1 androidx.compose.ui.node.MeasurePassDelegate.measure-BRTryo0(J)Landroidx/compose/ui/layout/Placeable; (112 bytes) @ 0x00007ff1f11643cc [0x00007ff1f1163d40+0x000000000000068c]
+j  androidx.compose.foundation.layout.RowColumnMeasurePolicyKt.measure(Landroidx/compose/foundation/layout/RowColumnMeasurePolicy;IIIIILandroidx/compose/ui/layout/MeasureScope;Ljava/util/List;[Landroidx/compose/ui/layout/Placeable;II[II)Landroidx/compose/ui/layout/MeasureResult;+275
+j  androidx.compose.foundation.layout.RowColumnMeasurePolicyKt.measure$default(Landroidx/compose/foundation/layout/RowColumnMeasurePolicy;IIIIILandroidx/compose/ui/layout/MeasureScope;Ljava/util/List;[Landroidx/compose/ui/layout/Placeable;II[IIILjava/lang/Object;)Landroidx/compose/ui/layout/MeasureResult;+46
+j  androidx.compose.foundation.layout.ColumnMeasurePolicy.measure-3p2s80s(Landroidx/compose/ui/layout/MeasureScope;Ljava/util/List;J)Landroidx/compose/ui/layout/MeasureResult;+59
+J 5421 c1 androidx.compose.ui.node.InnerNodeCoordinator.measure-BRTryo0(J)Landroidx/compose/ui/layout/Placeable; (173 bytes) @ 0x00007ff1f11538e4 [0x00007ff1f1152a80+0x0000000000000e64]
+J 5419 c1 androidx.compose.ui.node.MeasurePassDelegate$$Lambda+0x00007ff19018c9e8.invoke()Ljava/lang/Object; (8 bytes) @ 0x00007ff1f1151d7c [0x00007ff1f1151b60+0x000000000000021c]
+J 3693 c1 androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;)V (890 bytes) @ 0x00007ff1f0eb6664 [0x00007ff1f0eb4d20+0x0000000000001944]
+J 5395 c1 androidx.compose.ui.node.MeasurePassDelegate.remeasure-BRTryo0(J)Z (465 bytes) @ 0x00007ff1f1146c74 [0x00007ff1f1145d80+0x0000000000000ef4]
+j  androidx.compose.ui.node.LayoutNode.remeasure-_Sx5XlM$ui(Landroidx/compose/ui/unit/Constraints;)Z+26
+J 6730 c1 androidx.compose.ui.node.MeasureAndLayoutDelegate.doRemeasure-sdFAvZA(Landroidx/compose/ui/node/LayoutNode;Landroidx/compose/ui/unit/Constraints;)Z (78 bytes) @ 0x00007ff1f139811c [0x00007ff1f1397c40+0x00000000000004dc]
+J 5969 c1 androidx.compose.ui.node.MeasureAndLayoutDelegate.remeasureIfNeeded(Landroidx/compose/ui/node/LayoutNode;ZZ)Z (182 bytes) @ 0x00007ff1f083158c [0x00007ff1f0830e40+0x000000000000074c]
+J 6542 c1 androidx.compose.ui.node.MeasureAndLayoutDelegate.access$remeasureIfNeeded(Landroidx/compose/ui/node/MeasureAndLayoutDelegate;Landroidx/compose/ui/node/LayoutNode;ZZ)Z (8 bytes) @ 0x00007ff1f132da24 [0x00007ff1f132d9c0+0x0000000000000064]
+j  androidx.compose.ui.node.MeasureAndLayoutDelegate.measureAndLayout(Lkotlin/jvm/functions/Function0;)Z+346
+J 3295 c1 androidx.compose.ui.node.RootNodeOwner$OwnerImpl.measureAndLayout(Z)V (111 bytes) @ 0x00007ff1f0db61dc [0x00007ff1f0db5c80+0x000000000000055c]
+J 3293 c1 androidx.compose.ui.scene.CanvasLayersComposeSceneImpl.measureAndLayout()V (148 bytes) @ 0x00007ff1f0db7634 [0x00007ff1f0db6dc0+0x0000000000000874]
+J 3291 c1 androidx.compose.ui.scene.BaseComposeScene.doMeasureAndLayout()V (12 bytes) @ 0x00007ff1f0db529c [0x00007ff1f0db51c0+0x00000000000000dc]
+j  androidx.compose.ui.scene.BaseComposeScene.render(Landroidx/compose/ui/graphics/Canvas;J)V+128
+j  androidx.compose.ui.scene.ComposeSceneMediator.onRender$lambda$0$0(Landroidx/compose/ui/scene/ComposeSceneMediator;Lorg/jetbrains/skia/Canvas;J)Lkotlin/Unit;+232
+j  androidx.compose.ui.scene.ComposeSceneMediator$$Lambda+0x00007ff1902d1970.invoke()Ljava/lang/Object;+12
+j  androidx.compose.ui.viewinterop.SwingInteropContainer.postponingExecutingScheduledUpdates(Lkotlin/jvm/functions/Function0;)V+77
+j  androidx.compose.ui.scene.ComposeSceneMediator.onRender(Lorg/jetbrains/skia/Canvas;IIJ)V+23
+J 6693 c1 org.jetbrains.skiko.SkiaLayer.update$skiko(J)V (480 bytes) @ 0x00007ff1f13801dc [0x00007ff1f137df60+0x000000000000227c]
+J 4826 c1 org.jetbrains.skiko.redrawer.LinuxOpenGLRedrawer$Companion$frameDispatcher$1.invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object; (939 bytes) @ 0x00007ff1f1073e8c [0x00007ff1f1072560+0x000000000000192c]
+J 4233 c2 kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(Ljava/lang/Object;)V (124 bytes) @ 0x00007ff1f8546044 [0x00007ff1f8545fe0+0x0000000000000064]
+J 4280 c2 kotlinx.coroutines.DispatchedTask.run()V (400 bytes) @ 0x00007ff1f854bfb8 [0x00007ff1f854bce0+0x00000000000002d8]
+J 4638 c2 java.awt.EventQueue$4.run()Ljava/lang/Object; java.desktop@21.0.11 (5 bytes) @ 0x00007ff1f8603f44 [0x00007ff1f8603bc0+0x0000000000000384]
+J 4443 c2 java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(Ljava/security/PrivilegedAction;Ljava/security/AccessControlContext;Ljava/security/AccessControlContext;)Ljava/lang/Object; java.base@21.0.11 (22 bytes) @ 0x00007ff1f85ae5d0 [0x00007ff1f85adf40+0x0000000000000690]
+J 4603 c2 java.awt.EventQueue.dispatchEvent(Ljava/awt/AWTEvent;)V java.desktop@21.0.11 (80 bytes) @ 0x00007ff1f85f7f80 [0x00007ff1f85f7900+0x0000000000000680]
+J 4511 c2 java.awt.EventDispatchThread.pumpOneEventForFilters(I)V java.desktop@21.0.11 (106 bytes) @ 0x00007ff1f85d2de0 [0x00007ff1f85d2a20+0x00000000000003c0]
+j  java.awt.EventDispatchThread.pumpEventsForFilter(ILjava/awt/Conditional;Ljava/awt/EventFilter;)V+35 java.desktop@21.0.11
+j  java.awt.EventDispatchThread.pumpEventsForHierarchy(ILjava/awt/Conditional;Ljava/awt/Component;)V+11 java.desktop@21.0.11
+j  java.awt.EventDispatchThread.pumpEvents(ILjava/awt/Conditional;)V+4 java.desktop@21.0.11
+j  java.awt.EventDispatchThread.pumpEvents(Ljava/awt/Conditional;)V+3 java.desktop@21.0.11
+j  java.awt.EventDispatchThread.run()V+9 java.desktop@21.0.11
+v  ~StubRoutines::call_stub 0x00007ff1f7c5fcc6
+
+siginfo: si_signo: 11 (SIGSEGV), si_code: 128 (SI_KERNEL), si_addr: 0x0000000000000000
+
+Registers:
+RAX=0x00007ff189824940, RBX=0x0000000000000000, RCX=0x00007ff189b217e0, RDX=0x00007ff0a37d31f0
+RSP=0x00007ff147bf67d8, RBP=0x0000000000004000, RSI=0x0000000047535542, RDI=0x00007ff0a37d31f0
+R8 =0x00007ff1352b0080, R9 =0x0000000000000006, R10=0x0000000000013b45, R11=0x0005019000000002
+R12=0x00007ff189b217e0, R13=0x0000000000000000, R14=0x00007ff0a3859460, R15=0x00007ff135392780
+RIP=0x00007ff189824970, EFLAGS=0x0000000000010292, CSGSFS=0x002b000000000033, ERR=0x0000000000000000
+  TRAPNO=0x000000000000000d
+
+XMM[0]=0x0000000000000000 0x0000000000000000
+XMM[1]=0x00013b4200013b41 0x000000006c696761
+XMM[2]=0x0000000000000000 0x0000000000000000
+XMM[3]=0x00013b4200013b41 0x000000006c696761
+XMM[4]=0x0000000000000000 0x0000000049600000
+XMM[5]=0x0000000000000000 0x0000000000013b45
+XMM[6]=0x0000000000000000 0x0000000000000000
+XMM[7]=0x0000000000000000 0x0000000000000000
+XMM[8]=0x0000000000000000 0x000000003f000000
+XMM[9]=0x0000000000000000 0x000000003f800000
+XMM[10]=0x0000000000000000 0x0000000000000000
+XMM[11]=0x0000000000000000 0x7fc000007fc00000
+XMM[12]=0x0000000000000000 0x00007ff1352b0080
+XMM[13]=0x0000000000000000 0x0000000000000000
+XMM[14]=0x0000000000000000 0x0000000000000000
+XMM[15]=0x0000000000000000 0x0000000000000000
+  MXCSR=0x00001fa3
+
+
+Register to memory mapping:
+
+RAX=0x00007ff189824940: <offset 0x0000000000a24940> in /home/duo/.skiko/skiko-linux-x64-434f7633c843870c0839a1137b128f6c3db3c5d58dcad3545e90827e3e341afb/libskiko-linux-x64.so at 0x00007ff188e00000
+RBX=0x0 is null
+RCX=0x00007ff189b217e0: <offset 0x0000000000d217e0> in /home/duo/.skiko/skiko-linux-x64-434f7633c843870c0839a1137b128f6c3db3c5d58dcad3545e90827e3e341afb/libskiko-linux-x64.so at 0x00007ff188e00000
+RDX=0x00007ff0a37d31f0 points into unknown readable memory: 0x00007ff1352b0080 | 80 00 2b 35 f1 7f 00 00
+RSP=0x00007ff147bf67d8 is pointing into the stack for thread: 0x00007ff208662150
+RBP=0x0000000000004000 is an unknown value
+RSI=0x0000000047535542 is an unknown value
+RDI=0x00007ff0a37d31f0 points into unknown readable memory: 0x00007ff1352b0080 | 80 00 2b 35 f1 7f 00 00
+R8 =0x00007ff1352b0080 points into unknown readable memory: 0x00007ff18a73e490 | 90 e4 73 8a f1 7f 00 00
+R9 =0x0000000000000006 is an unknown value
+R10=0x0000000000013b45 is an unknown value
+R11=0x0005019000000002 is an unknown value
+R12=0x00007ff189b217e0: <offset 0x0000000000d217e0> in /home/duo/.skiko/skiko-linux-x64-434f7633c843870c0839a1137b128f6c3db3c5d58dcad3545e90827e3e341afb/libskiko-linux-x64.so at 0x00007ff188e00000
+R13=0x0 is null
+R14=0x00007ff0a3859460 points into unknown readable memory: 0x0000000000000000 | 00 00 00 00 00 00 00 00
+R15=0x00007ff135392780 points into unknown readable memory: 0x00007f00c9ce5da3 | a3 5d ce c9 00 7f 00 00
+
+Top of Stack: (sp=0x00007ff147bf67d8)
+0x00007ff147bf67d8:   00007ff1353928a8 0000000000004000   .(95.....@......
+0x00007ff147bf67e8:   00007ff189b217e0 0000000000000000   ................
+0x00007ff147bf67f8:   00007ff1898295bb 0000000000000000   ................
+0x00007ff147bf6808:   00007ff18991e788 00007ff13536b488   ..........65....
+0x00007ff147bf6818:   00007ff147bf6a48 0000000000000000   Hj.G............
+0x00007ff147bf6828:   0000000000000000 0000000000000000   ................
+0x00007ff147bf6838:   0000000000000000 0000000000000000   ................
+0x00007ff147bf6848:   0000000000000000 0000000000000000   ................
+0x00007ff147bf6858:   c3ba010100000d31 00007ff147bf6bba   1........k.G....
+0x00007ff147bf6868:   c3ba391d2ac83800 0000000000000001   .8.*.9..........
+0x00007ff147bf6878:   00007ff135392780 0000000000000000   .'95............
+0x00007ff147bf6888:   00007ff189b217e0 0000000000000000   ................
+0x00007ff147bf6898:   0000000000000000 00007ff0a388a2a0   ................
+0x00007ff147bf68a8:   00007ff1899264d5 0000000000000000   .d..............
+0x00007ff147bf68b8:   00007ff189929247 00007ff136428e30   G.......0.B6....
+0x00007ff147bf68c8:   0000000000000001 00007ff147bf6bb8   .........k.G....
+0x00007ff147bf68d8:   00007ff147bf6e28 00007ff13f800000   (n.G.......?....
+0x00007ff147bf68e8:   00007ff147bf68f0 0000004c16ede108   .h.G........L...
+0x00007ff147bf68f8:   7372656300000001 0000000200000038   ....cers8.......
+0x00007ff147bf6908:   00007ff0a3862094 3f80000000000000   . .............?
+0x00007ff147bf6918:   0000000000000000 bf8000003f800000   ...........?....
+0x00007ff147bf6928:   0000000000000000 00800000ff000000   ................
+0x00007ff147bf6938:   c3ba391d2ac83800 00007ff135392780   .8.*.9...'95....
+0x00007ff147bf6948:   00007ff0a3862068 0000000000000006   h ..............
+0x00007ff147bf6958:   00007ff135392780 0000000000000000   .'95............
+0x00007ff147bf6968:   0000000000000000 00007ff0a388a2a0   ................
+0x00007ff147bf6978:   00007ff1898a8f4e 00007ff1352b0080   N.........+5....
+0x00007ff147bf6988:   0000000000000006 00007ff136428e68   ........h.B6....
+0x00007ff147bf6998:   00007ff147bf6c10 0000000000000000   .l.G............
+0x00007ff147bf69a8:   00007ff147bf6c10 00007ff135392780   .l.G.....'95....
+0x00007ff147bf69b8:   00007ff0a3862050 0000000000000006   P ..............
+0x00007ff147bf69c8:   00007ff136428e68 0000000000000000   h.B6............
+
+Instructions: (pc=0x00007ff189824970)
+0x00007ff189824870:   d5 29 d6 e9 0f ff ff ff b8 03 00 00 00 eb e7 b8
+0x00007ff189824880:   02 00 00 00 eb e0 41 8b 04 24 89 45 00 41 8b 44
+0x00007ff189824890:   34 fc 89 44 35 fc e9 76 ff ff ff e8 30 a2 67 ff
+0x00007ff1898248a0:   f3 0f 1e fa 89 f8 c3 66 0f 1f 84 00 00 00 00 00
+0x00007ff1898248b0:   f3 0f 1e fa 89 f8 c1 e8 08 c3 66 0f 1f 44 00 00
+0x00007ff1898248c0:   f3 0f 1e fa 89 f8 c1 e8 10 c3 66 0f 1f 44 00 00
+0x00007ff1898248d0:   f3 0f 1e fa 89 f8 c1 e8 18 c3 66 0f 1f 44 00 00
+0x00007ff1898248e0:   f3 0f 1e fa e9 07 a0 67 ff 0f 1f 80 00 00 00 00
+0x00007ff1898248f0:   f3 0f 1e fa e9 a7 b2 67 ff 0f 1f 80 00 00 00 00
+0x00007ff189824900:   f3 0f 1e fa e9 c7 a9 67 ff 0f 1f 80 00 00 00 00
+0x00007ff189824910:   f3 0f 1e fa e9 a7 a9 67 ff 0f 1f 80 00 00 00 00
+0x00007ff189824920:   f3 0f 1e fa 55 48 89 fd 48 8b 3f e8 20 85 ff ff
+0x00007ff189824930:   48 89 ef 5d e9 d7 ff ff ff 0f 1f 80 00 00 00 00
+0x00007ff189824940:   f3 0f 1e fa 4c 8b 02 85 f6 0f 84 31 04 00 00 48
+0x00007ff189824950:   8d 0d 8a ce 2f 00 41 55 48 89 d7 41 54 49 89 cb
+0x00007ff189824960:   55 53 41 83 78 18 03 4d 0f 47 58 10 0f b7 5a 08
+0x00007ff189824970:   41 8b 03 48 89 dd 0f c8 3d 65 75 72 74 0f 84 15
+0x00007ff189824980:   01 00 00 0f 87 57 03 00 00 3d 00 01 00 00 0f 85
+0x00007ff189824990:   ec 00 00 00 45 8b 4b 04 41 ba 02 00 00 00 45 31
+0x00007ff1898249a0:   ed 41 0f c9 45 89 c9 4d 01 d9 41 0f b7 41 18 66
+0x00007ff1898249b0:   c1 c0 08 0f b7 c0 41 0f b7 14 01 66 c1 c2 08 0f
+0x00007ff1898249c0:   b7 d2 41 89 d4 eb 35 66 0f 1f 84 00 00 00 00 00
+0x00007ff1898249d0:   45 8d 45 01 49 83 c2 08 45 39 ec 0f 84 af 03 00
+0x00007ff1898249e0:   00 41 0f b7 41 18 45 89 c5 66 c1 c0 08 0f b7 c0
+0x00007ff1898249f0:   41 0f b7 14 01 66 c1 c2 08 0f b7 d2 49 89 c8 44
+0x00007ff189824a00:   39 ea 72 07 4c 01 d0 4d 8d 04 01 41 81 38 73 66
+0x00007ff189824a10:   6e 74 75 bc 41 0f b7 40 04 66 c1 c0 08 0f b7 c0
+0x00007ff189824a20:   83 c0 01 39 c3 73 a9 41 0f b7 41 18 41 0f b7 50
+0x00007ff189824a30:   06 66 c1 c0 08 66 c1 c2 08 0f b7 d2 0f b7 c0 48
+0x00007ff189824a40:   01 d0 49 01 c1 48 8d 44 6d 00 49 8d 0c 81 0f b6
+0x00007ff189824a50:   41 05 c1 e0 10 89 c2 0f b6 41 06 c1 e0 08 01 d0
+0x00007ff189824a60:   0f b6 51 07 8d 84 10 00 01 00 00 48 98 49 8d 4c
+
+
+Stack slot to memory mapping:
+
+stack at sp + 0 slots: 0x00007ff1353928a8 points into unknown readable memory: 0x0000000000000000 | 00 00 00 00 00 00 00 00
+stack at sp + 1 slots: 0x0000000000004000 is an unknown value
+stack at sp + 2 slots: 0x00007ff189b217e0: <offset 0x0000000000d217e0> in /home/duo/.skiko/skiko-linux-x64-434f7633c843870c0839a1137b128f6c3db3c5d58dcad3545e90827e3e341afb/libskiko-linux-x64.so at 0x00007ff188e00000
+stack at sp + 3 slots: 0x0 is null
+stack at sp + 4 slots: 0x00007ff1898295bb: <offset 0x0000000000a295bb> in /home/duo/.skiko/skiko-linux-x64-434f7633c843870c0839a1137b128f6c3db3c5d58dcad3545e90827e3e341afb/libskiko-linux-x64.so at 0x00007ff188e00000
+stack at sp + 5 slots: 0x0 is null
+stack at sp + 6 slots: 0x00007ff18991e788: <offset 0x0000000000b1e788> in /home/duo/.skiko/skiko-linux-x64-434f7633c843870c0839a1137b128f6c3db3c5d58dcad3545e90827e3e341afb/libskiko-linux-x64.so at 0x00007ff188e00000
+stack at sp + 7 slots: 0x00007ff13536b488 points into unknown readable memory: 0x0000000000000001 | 01 00 00 00 00 00 00 00
+
+
+Compiled method (n/a) 89836 5446     n 0       org.jetbrains.skia.paragraph.ParagraphKt::_nLayout (native)
+ total in heap  [0x00007ff1f86c4210,0x00007ff1f86c4580] = 880
+ relocation     [0x00007ff1f86c4368,0x00007ff1f86c43a0] = 56
+ main code      [0x00007ff1f86c43a0,0x00007ff1f86c4575] = 469
+ stub code      [0x00007ff1f86c4575,0x00007ff1f86c4578] = 3
+ oops           [0x00007ff1f86c4578,0x00007ff1f86c4580] = 8
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x00007ff18c7526e0} '_nLayout' '(JF)V' in 'org/jetbrains/skia/paragraph/ParagraphKt'
+  # parm0:    rsi:rsi   = long
+  # parm1:    xmm0      = float
+  #           [sp+0x50]  (sp of caller)
+  0x00007ff1f86c43a0: 448b 5608 | 49bb 0000 | 008f f17f | 0000 4d03 | d349 3bc2 | 0f84 0600 
+
+  0x00007ff1f86c43b8: ;   {runtime_call ic_miss_stub}
+  0x00007ff1f86c43b8: 0000 e9c1 | 8c5e ff90 
+[Verified Entry Point]
+  0x00007ff1f86c43c0: 8984 2400 | c0fe ff55 | 488b ec48 | 83ec 4090 | 4181 7f20 | 0900 0000 
+
+  0x00007ff1f86c43d8: ;   {runtime_call StubRoutines (final stubs)}
+  0x00007ff1f86c43d8: 7405 e8c1 | f05c ff48 
+
+  0x00007ff1f86c43e0: ;   {oop(a 'java/lang/Class'{0x000000070c8f2c60} = 'org/jetbrains/skia/paragraph/ParagraphKt')}
+  0x00007ff1f86c43e0: 8bd6 49be | 602c 8f0c | 0700 0000 | 4c89 7424 | 304c 8d74 | 2430 498b | f6c5 f877 
+
+  0x00007ff1f86c43fc: ;   {internal_word}
+  0x00007ff1f86c43fc: 49ba f943 | 6cf8 f17f | 0000 4d89 | 97a8 0300 | 0049 89a7 | a003 0000 
+
+  0x00007ff1f86c4414: ;   {external_word}
+  0x00007ff1f86c4414: 803d da9c | 8b17 000f | 8444 0000 | 0056 5248 | 83ec 10c5 | fb11 0424 
+
+  0x00007ff1f86c442c: ;   {metadata({method} {0x00007ff18c7526e0} '_nLayout' '(JF)V' in 'org/jetbrains/skia/paragraph/ParagraphKt')}
+  0x00007ff1f86c442c: 48be e026 | 758c f17f | 0000 498b | ff40 f6c4 | 0f0f 8412 | 0000 0048 
+
+  0x00007ff1f86c4444: ;   {runtime_call SharedRuntime::dtrace_method_entry(JavaThread*, Method*)}
+  0x00007ff1f86c4444: 83ec 08e8 | f46c f016 | 4883 c408 | e905 0000 
+
+  0x00007ff1f86c4454: ;   {runtime_call SharedRuntime::dtrace_method_entry(JavaThread*, Method*)}
+  0x00007ff1f86c4454: 00e8 e66c | f016 c5fb | 1004 2448 | 83c4 105a | 5e49 8dbf | c003 0000 | 41c7 874c | 0400 0004 
+  0x00007ff1f86c4474: ;   {runtime_call Java_org_jetbrains_skia_paragraph_ParagraphKt__1nLayout}
+  0x00007ff1f86c4474: 0000 00e8 | 94f0 7f90 | c5f8 7741 | c787 4c04 | 0000 0500 | 0000 f083 | 4424 c000 | 493b af50 
+  0x00007ff1f86c4494: 0400 000f | 870e 0000 | 0041 83bf | 4804 0000 | 000f 841c | 0000 00c5 | f877 498b | ff4c 8be4 
+  0x00007ff1f86c44b4: 4883 ec00 | 4883 e4f0 
+
+  0x00007ff1f86c44bc: ;   {runtime_call JavaThread::check_special_condition_for_native_trans(JavaThread*)}
+  0x00007ff1f86c44bc: e86f a0a6 | 1649 8be4 | 4d33 e441 | c787 4c04 | 0000 0800 | 0000 4183 | bfc8 0400 | 0002 0f84 
+  0x00007ff1f86c44dc: 7700 0000 
+
+  0x00007ff1f86c44e0: ;   {external_word}
+  0x00007ff1f86c44e0: 803d 0e9c | 8b17 000f | 842e 0000 
+
+  0x00007ff1f86c44ec: ;   {metadata({method} {0x00007ff18c7526e0} '_nLayout' '(JF)V' in 'org/jetbrains/skia/paragraph/ParagraphKt')}
+  0x00007ff1f86c44ec: 0048 bee0 | 2675 8cf1 | 7f00 0049 | 8bff 40f6 | c40f 0f84 | 1200 0000 | 4883 ec08 
+
+  0x00007ff1f86c4508: ;   {runtime_call SharedRuntime::dtrace_method_exit(JavaThread*, Method*)}
+  0x00007ff1f86c4508: e843 6cf0 | 1648 83c4 | 08e9 0500 
+
+  0x00007ff1f86c4514: ;   {runtime_call SharedRuntime::dtrace_method_exit(JavaThread*, Method*)}
+  0x00007ff1f86c4514: 0000 e835 | 6cf0 1649 | c787 a003 | 0000 0000 | 0000 49c7 | 87a8 0300 | 0000 0000 | 00c5 f877 
+  0x00007ff1f86c4534: 498b 8f30 | 0400 00c7 | 8100 0100 | 0000 0000 | 00c9 4983 | 7f08 000f | 8501 0000 
+
+  0x00007ff1f86c4550: ;   {runtime_call StubRoutines (initial stubs)}
+  0x00007ff1f86c4550: 00c3 e9a9 | b659 ffc5 | f877 4c8b | e448 83ec | 0048 83e4 
+
+  0x00007ff1f86c4564: ;   {runtime_call SharedRuntime::reguard_yellow_pages()}
+  0x00007ff1f86c4564: f0e8 867a | f016 498b | e44d 33e4 | e96b ffff | fff4 f4f4 
+[/MachCode]
+
+
+Compiled method (c1) 89852 4872       3       androidx.compose.ui.text.platform.ParagraphLayouter::layoutParagraph (97 bytes)
+ total in heap  [0x00007ff1f1093010,0x00007ff1f1093fb8] = 4008
+ relocation     [0x00007ff1f1093168,0x00007ff1f1093288] = 288
+ constants      [0x00007ff1f10932a0,0x00007ff1f10932c0] = 32
+ main code      [0x00007ff1f10932c0,0x00007ff1f1093b48] = 2184
+ stub code      [0x00007ff1f1093b48,0x00007ff1f1093bc0] = 120
+ oops           [0x00007ff1f1093bc0,0x00007ff1f1093bc8] = 8
+ metadata       [0x00007ff1f1093bc8,0x00007ff1f1093c08] = 64
+ scopes data    [0x00007ff1f1093c08,0x00007ff1f1093df0] = 488
+ scopes pcs     [0x00007ff1f1093df0,0x00007ff1f1093f80] = 400
+ dependencies   [0x00007ff1f1093f80,0x00007ff1f1093f88] = 8
+ nul chk table  [0x00007ff1f1093f88,0x00007ff1f1093fb8] = 48
+
+
+[Constant Pool]
+             Address          hex4                    hex8      
+  0x00007ff1f10932a0:   0x3727c5ac      0xf4f4f4f43727c5ac      
+  0x00007ff1f10932a4:   0xf4f4f4f4                              
+  0x00007ff1f10932a8:   0xf4f4f4f4      0xf4f4f4f4f4f4f4f4      
+  0x00007ff1f10932ac:   0xf4f4f4f4                              
+  0x00007ff1f10932b0:   0xf4f4f4f4      0xf4f4f4f4f4f4f4f4      
+  0x00007ff1f10932b4:   0xf4f4f4f4                              
+  0x00007ff1f10932b8:   0xf4f4f4f4      0xf4f4f4f4f4f4f4f4      
+  0x00007ff1f10932bc:   0xf4f4f4f4                              
+
+[MachCode]
+[Entry Point]
+  # {method} {0x00007ff18c6fce48} 'layoutParagraph' '(F)Lorg/jetbrains/skia/paragraph/Paragraph;' in 'androidx/compose/ui/text/platform/ParagraphLayouter'
+  # this:     rsi:rsi   = 'androidx/compose/ui/text/platform/ParagraphLayouter'
+  # parm0:    xmm0      = float
+  #           [sp+0xa0]  (sp of caller)
+  0x00007ff1f10932c0: ;   {no_reloc}
+  0x00007ff1f10932c0: 448b 5608 | 49bb 0000 | 008f f17f | 0000 4d03 | d34c 3bd0 
+
+  0x00007ff1f10932d4: ;   {runtime_call ic_miss_stub}
+  0x00007ff1f10932d4: 0f85 a69d | c106 660f | 1f44 0000 
+[Verified Entry Point]
+  0x00007ff1f10932e0: 8984 2400 | c0fe ff55 | 4881 ec90 | 0000 0090 | 4181 7f20 | 0800 0000 
+
+  0x00007ff1f10932f8: ;   {runtime_call StubRoutines (final stubs)}
+  0x00007ff1f10932f8: 7405 e8a1 | 01c0 0648 | 8974 2460 | c5fa 1144 
+
+  0x00007ff1f1093308: ;   {metadata(method data for {method} {0x00007ff18c6fce48} 'layoutParagraph' '(F)Lorg/jetbrains/skia/paragraph/Paragraph;' in 'androidx/compose/ui/text/platform/ParagraphLayouter')}
+  0x00007ff1f1093308: 2474 48ba | 98ae da8c | f17f 0000 | 8bba f400 | 0000 83c7 | 0289 baf4 | 0000 0081 | e7fe 0700 
+  0x00007ff1f1093328: 0085 ff0f | 8423 0600 | 008b 7e1c | 48c1 e703 | 4889 7c24 | 6848 85ff 
+
+  0x00007ff1f1093340: ;   {metadata(method data for {method} {0x00007ff18c6fce48} 'layoutParagraph' '(F)Lorg/jetbrains/skia/paragraph/Paragraph;' in 'androidx/compose/ui/text/platform/ParagraphLayouter')}
+  0x00007ff1f1093340: 48ba 98ae | da8c f17f | 0000 48c7 | c338 0100 | 0074 0748 | c7c3 4801 | 0000 488b | 041a 488d 
+  0x00007ff1f1093360: 4001 4889 | 041a 0f84 | 7604 0000 | 0fbe 5610 
+
+  0x00007ff1f1093370: ;   {metadata(method data for {method} {0x00007ff18c6fce48} 'layoutParagraph' '(F)Lorg/jetbrains/skia/paragraph/Paragraph;' in 'androidx/compose/ui/text/platform/ParagraphLayouter')}
+  0x00007ff1f1093370: 85d2 48ba | 98ae da8c | f17f 0000 | 48c7 c368 | 0100 0075 | 0748 c7c3 | 5801 0000 | 488b 041a 
+  0x00007ff1f1093390: 488d 4001 | 4889 041a | 0f85 0a00 | 0000 bb00 | 0000 00e9 | 3601 0000 | 8b5e 1848 | c1e3 0348 
+  0x00007ff1f10933b0: 3b03 488b 
+
+  0x00007ff1f10933b4: ;   {metadata(method data for {method} {0x00007ff18c6fce48} 'layoutParagraph' '(F)Lorg/jetbrains/skia/paragraph/Paragraph;' in 'androidx/compose/ui/text/platform/ParagraphLayouter')}
+  0x00007ff1f10933b4: d348 b898 | aeda 8cf1 | 7f00 0048 | 8380 7801 | 0000 0148 | 8bd7 488b 
+
+  0x00007ff1f10933cc: ;   {optimized virtual_call}
+  0x00007ff1f10933cc: f366 90e8 
+
+  0x00007ff1f10933d0: ; ImmutableOopMap {[96]=Oop [104]=Oop }
+                      ;*invokevirtual updateForegroundPaint {reexecute=0 rethrow=0 return_oop=0}
+                      ; - androidx.compose.ui.text.platform.ParagraphLayouter::layoutParagraph@23 (line 196)
+  0x00007ff1f10933d0: 7407 0000 
+
+  0x00007ff1f10933d4: ;   {other}
+  0x00007ff1f10933d4: 0f1f 8400 | c403 0000 | 488b 7424 | 60c6 4610 | 0048 8b7c | 2468 483b | 0748 8bdf 
+
+  0x00007ff1f10933f0: ;   {metadata(method data for {method} {0x00007ff18c6fce48} 'layoutParagraph' '(F)Lorg/jetbrains/skia/paragraph/Paragraph;' in 'androidx/compose/ui/text/platform/ParagraphLayouter')}
+  0x00007ff1f10933f0: 48b8 98ae | da8c f17f | 0000 4883 | 80b0 0100 
+
+  0x00007ff1f1093400: ;   {metadata(method data for {method} {0x00007ff18c74fbc0} 'markDirty' '()Lorg/jetbrains/skia/paragraph/Paragraph;' in 'org/jetbrains/skia/paragraph/Paragraph')}
+  0x00007ff1f1093400: 0001 48bb | 30b4 da8c | f17f 0000 | 8b83 f400 | 0000 83c0 | 0289 83f4 | 0000 0025 | feff 1f00 
+  0x00007ff1f1093420: 85c0 0f84 | 5705 0000 
+
+  0x00007ff1f1093428: ;   {oop(a 'org/jetbrains/skia/impl/Stats'{0x000000070c7185d0})}
+  0x00007ff1f1093428: 48bb d085 | 710c 0700 | 0000 488b 
+
+  0x00007ff1f1093434: ;   {metadata(method data for {method} {0x00007ff18c74fbc0} 'markDirty' '()Lorg/jetbrains/skia/paragraph/Paragraph;' in 'org/jetbrains/skia/paragraph/Paragraph')}
+  0x00007ff1f1093434: c348 ba30 | b4da 8cf1 | 7f00 0048 | 8382 3801 | 0000 0148 | 8bf3 0f1f 
+
+  0x00007ff1f109344c: ;   {optimized virtual_call}
+  0x00007ff1f109344c: 4400 00e8 
+
+  0x00007ff1f1093450: ; ImmutableOopMap {[96]=Oop [104]=Oop }
+                      ;*invokevirtual onNativeCall {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.jetbrains.skia.paragraph.Paragraph::markDirty@3 (line 178)
+                      ; - androidx.compose.ui.text.platform.ParagraphLayouter::layoutParagraph@32 (line 201)
+  0x00007ff1f1093450: 4ca9 3e07 
+
+  0x00007ff1f1093454: ;   {other}
+  0x00007ff1f1093454: 0f1f 8400 | 4404 0001 | 488b 7c24 
+
+  0x00007ff1f1093460: ;   {metadata(method data for {method} {0x00007ff18c74fbc0} 'markDirty' '()Lorg/jetbrains/skia/paragraph/Paragraph;' in 'org/jetbrains/skia/paragraph/Paragraph')}
+  0x00007ff1f1093460: 6848 be30 | b4da 8cf1 | 7f00 0048 | 8386 7001 | 0000 0148 | 8b7c 2468 | 488b 7710 
+
+  0x00007ff1f109347c: ;   {metadata(method data for {method} {0x00007ff18c74fbc0} 'markDirty' '()Lorg/jetbrains/skia/paragraph/Paragraph;' in 'org/jetbrains/skia/paragraph/Paragraph')}
+  0x00007ff1f109347c: 48bb 30b4 | da8c f17f | 0000 4883 | 83a8 0100 
+
+  0x00007ff1f109348c: ;   {metadata(method data for {method} {0x00007ff18c7537e8} 'access$_nMarkDirty' '(J)V' in 'org/jetbrains/skia/paragraph/ParagraphKt')}
+  0x00007ff1f109348c: 0001 48bb | 28b6 da8c | f17f 0000 | 8b83 f400 | 0000 83c0 | 0289 83f4 | 0000 0025 | feff 1f00 
+  0x00007ff1f10934ac: 85c0 0f84 | ec04 0000 
+
+  0x00007ff1f10934b4: ;   {metadata(method data for {method} {0x00007ff18c7537e8} 'access$_nMarkDirty' '(J)V' in 'org/jetbrains/skia/paragraph/ParagraphKt')}
+  0x00007ff1f10934b4: 48bb 28b6 | da8c f17f | 0000 4883 | 8338 0100 
+
+  0x00007ff1f10934c4: ;   {static_call}
+  0x00007ff1f10934c4: 0001 90e8 
+
+  0x00007ff1f10934c8: ; ImmutableOopMap {[96]=Oop [104]=Oop }
+                      ;*invokestatic _nMarkDirty {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.jetbrains.skia.paragraph.ParagraphKt::access$_nMarkDirty@1 (line 1)
+                      ; - org.jetbrains.skia.paragraph.Paragraph::markDirty@10 (line 179)
+                      ; - androidx.compose.ui.text.platform.ParagraphLayouter::layoutParagraph@32 (line 201)
+  0x00007ff1f10934c8: f4c9 6607 
+
+  0x00007ff1f10934cc: ;   {other}
+  0x00007ff1f10934cc: 0f1f 8400 | bc04 0002 | bb01 0000 | 0048 8b74 | 2460 c5fa 
+
+  0x00007ff1f10934e0: ;   {metadata(method data for {method} {0x00007ff18c6fce48} 'layoutParagraph' '(F)Lorg/jetbrains/skia/paragraph/Paragraph;' in 'androidx/compose/ui/text/platform/ParagraphLayouter')}
+  0x00007ff1f10934e0: 1046 0c48 | bf98 aeda | 8cf1 7f00 | 0048 8387 | e801 0000 
+
+  0x00007ff1f10934f4: ;   {metadata(method data for {method} {0x00007ff18c755638} 'access$sameValueAs' '(FF)Z' in 'androidx/compose/ui/text/platform/ParagraphLayouter_skikoKt')}
+  0x00007ff1f10934f4: 0148 bfb8 | b7da 8cf1 | 7f00 008b | 87f4 0000 | 0083 c002 | 8987 f400 | 0000 25fe | ff1f 0085 
+  0x00007ff1f1093514: c00f 84a6 
+
+  0x00007ff1f1093518: ;   {metadata(method data for {method} {0x00007ff18c755638} 'access$sameValueAs' '(FF)Z' in 'androidx/compose/ui/text/platform/ParagraphLayouter_skikoKt')}
+  0x00007ff1f1093518: 0400 0048 | bfb8 b7da | 8cf1 7f00 | 0048 8387 | 3801 0000 
+
+  0x00007ff1f109352c: ;   {metadata(method data for {method} {0x00007ff18c755570} 'sameValueAs' '(FF)Z' in 'androidx/compose/ui/text/platform/ParagraphLayouter_skikoKt')}
+  0x00007ff1f109352c: 0148 bf48 | b9da 8cf1 | 7f00 008b | 87f4 0000 | 0083 c002 | 8987 f400 | 0000 25fe | ff1f 0085 
+  0x00007ff1f109354c: c00f 848f 
+
+  0x00007ff1f1093550: ;   {metadata(method data for {method} {0x00007ff18c755570} 'sameValueAs' '(FF)Z' in 'androidx/compose/ui/text/platform/ParagraphLayouter_skikoKt')}
+  0x00007ff1f1093550: 0400 0048 | bf48 b9da | 8cf1 7f00 | 0048 8387 | 3801 0000 | 01c5 fa5c 
+
+  0x00007ff1f1093568: ;   {metadata(method data for {method} {0x00007ff18f426a28} 'abs' '(F)F' in 'java/lang/Math')}
+  0x00007ff1f1093568: 4424 7448 | bf60 459c | 8cf1 7f00 | 008b 87f4 | 0000 0083 | c002 8987 | f400 0000 | 25fe ff1f 
+  0x00007ff1f1093588: 0085 c00f | 8472 0400 
+
+  0x00007ff1f1093590: ;   {metadata(method data for {method} {0x00007ff18f426a28} 'abs' '(F)F' in 'java/lang/Math')}
+  0x00007ff1f1093590: 0048 bf60 | 459c 8cf1 | 7f00 0048 | 8387 3801 
+
+  0x00007ff1f10935a0
